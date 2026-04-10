@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<h1>Task Manager</h1>
+
+<form action="/add" method="post" class="task-form">
+    <input type="text" name="title" placeholder="Enter a task" required>
+    <button type="submit">Add Task</button>
+</form>
+
+<h2>Your Tasks</h2>
+
+<ul class="task-list">
+    {% for task in tasks %}
+        <li class="task-item">
+
+            <!-- Task title -->
+            <span>
+                {% if task["done"] == 1 %}
+                    <s>{{ task["title"] }}</s>
+                {% else %}
+                    {{ task["title"] }}
+                {% endif %}
+            </span>
+
+            <!-- Buttons -->
+            <div class="task-actions">
+                <form action="/done/{{ task['id'] }}" method="post">
+                    <button type="submit">Done</button>
+                </form>
+
+                <form action="/delete/{{ task['id'] }}" method="post">
+                    <button type="submit">Delete</button>
+                </form>
+            </div>
+
+        </li>
+    {% endfor %}
+</ul>
+
+{% endblock %}

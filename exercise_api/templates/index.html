@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<h1>Simple calculation</h1>
+
+<form action="/result" method="post">
+    
+    <label>Number 1:</label>
+    <input type="number" name="num1" required>
+
+    <br><br>
+
+    <label>Number 2:</label>
+    <input type="number" name="num1" required>
+
+    <br><br>
+    
+    <label>Operation:</label>
+    <select name="operation">
+        <option value="add">Add</option>
+        <option value="subtract">Subtract</option>
+        <option value="multiply">Multiply</option>
+    </select>
+
+    <br><br>
+
+    <button type="submit">Calculate</button>
+</form>
+{% endblock %}
+
+
+
+
